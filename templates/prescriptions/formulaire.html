@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-card-wrapper">
+    <div class="form-header">
+        <h2>Ordonnance & Sortie de Stock</h2>
+        <p>Patient : {{ consultation.eleve.nom }} {{ consultation.eleve.prenom }}</p>
+    </div>
+
+    <form method="POST" class="modern-form">
+        <div class="prescription-box shadow-focus">
+            <div class="form-grid">
+                <div class="input-group full-width">
+                    <label>Choisir le Médicament (En stock)</label>
+                    <select name="id_medicament" id="med-select" required onchange="updateStockInfo()">
+                        <option value="">-- Sélectionner --</option>
+                        {% for m in medicaments %}
+                        <option value="{{ m.id }}" data-stock="{{ m.quantite_stock }}">
+                            {{ m.nom }} (Disponible : {{ m.quantite_stock }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Posologie</label>
+                    <input type="text" name="posologie" placeholder="Ex: 1 mat/soir" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Durée</label>
+                    <input type="text" name="duree" placeholder="Ex: 3 jours" required>
+                </div>
+            </div>
+            
+            <div id="stock-alert" class="stock-status-bar" style="display:none;">
+                <i class="fas fa-box"></i> État du stock après validation : <span id="final-stock">--</span>
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <button type="submit" class="btn-submit">Valider et Déduire du Stock</button>
+        </div>
+    </form>
+</div>
+
+<script>
+function updateStockInfo() {
+    const select = document.getElementById('med-select');
+    const alertBox = document.getElementById('stock-alert');
+    const finalStock = document.getElementById('final-stock');
+    const selectedOption = select.options[select.selectedIndex];
+    
+    if (selectedOption.value) {
+        const currentStock = parseInt(selectedOption.getAttribute('data-stock'));
+        alertBox.style.display = 'block';
+        finalStock.innerText = (currentStock - 1) + " restant(s)";
+    } else {
+        alertBox.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

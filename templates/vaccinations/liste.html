@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-action">
+    <h1>Carnet de Vaccination Numérique</h1>
+    <p class="text-muted">Suivi des protocoles et rappels obligatoires.</p>
+</div>
+
+<div class="card-table">
+    <table class="modern-table">
+        <thead>
+            <tr>
+                <th>Élève</th>
+                <th>Vaccin</th>
+                <th>N° Lot</th>
+                <th>Date d'Injection</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in vaccinations %}
+            <tr>
+                <td><strong>{{ v.eleve.nom }} {{ v.eleve.prenom }}</strong></td>
+                <td><span class="vaccin-name">{{ v.nom_vaccin }}</span></td>
+                <td><code>{{ v.lot_numero }}</code></td>
+                <td>{{ v.date_administration.strftime('%d/%m/%Y') }}</td>
+                <td>
+                    {% if v.prochain_rappel > now %}
+                    <span class="status-pill success">À jour</span>
+                    {% else %}
+                    <span class="status-pill warning">Rappel dû</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

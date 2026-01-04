@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="welcome-header mb-5">
+        <div>
+            <h1 class="fw-bold"><i class="fas fa-chart-line text-primary me-2"></i>Tableau de Bord Médical</h1>
+            <p class="text-muted">Bonjour, Dr. {{ current_user.nom }}. Voici l'état actuel de l'infirmerie pour aujourd'hui.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid mb-5">
+        <div class="stat-card blue">
+            <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+            <div class="stat-content">
+                <h6>Dossiers Élèves</h6>
+                <h2>{{ total_eleves }}</h2>
+                <a href="{{ url_for('eleves.liste_eleves') }}" class="stat-link">Gérer les dossiers →</a>
+            </div>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-icon"><i class="fas fa-stethoscope"></i></div>
+            <div class="stat-content">
+                <h6>Consultations (Jour)</h6>
+                <h2>+{{ consultations_jour }}</h2>
+                <span class="stat-label">Suivi en temps réel</span>
+            </div>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="stat-content">
+                <h6>Agenda à venir</h6>
+                <h2>{{ rdv_avenir }}</h2>
+                <a href="{{ url_for('agenda.liste_rendez_vous') }}" class="stat-link">Ouvrir l'agenda →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-table">
+        <div class="table-header p-4 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold"><i class="fas fa-history me-2 text-primary"></i>Dernières Consultations</h5>
+            <a href="{{ url_for('consultations.liste_consultations') }}" class="btn-sm-outline">Tout voir</a>
+        </div>
+        
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Élève</th>
+                    <th>Date & Heure</th>
+                    <th>Soignant</th>
+                    <th>Diagnostic</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for consultation in consultations %}
+                <tr>
+                    <td>
+                        <div class="user-profile">
+                            <div class="avatar-sm">{{ consultation.nom_eleve[0] }}</div>
+                            <span class="fw-bold">{{ consultation.nom_eleve }}</span>
+                        </div>
+                    </td>
+                    <td class="text-muted">{{ consultation.date }}</td>
+                    <td><span class="text-info">Dr. {{ consultation.medecin }}</span></td>
+                    <td>
+                        <span class="badge-tag">{{ consultation.diagnostic }}</span>
+                    </td>
+                    <td>
+                        <a href="#" class="action-link edit"><i class="fas fa-eye"></i></a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center p-5 text-muted">Aucune consultation enregistrée aujourd'hui.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

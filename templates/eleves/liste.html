@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="crud-container">
+    <div class="header-action">
+        <div>
+            <h1>Gestion des Élèves</h1>
+            <p class="text-muted">Consultez et gérez les dossiers administratifs des élèves.</p>
+        </div>
+        <a href="{{ url_for('eleves.ajouter_eleve') }}" class="nav-btn active-blue">
+            <span class="emoji">➕</span> Inscrire un élève
+        </a>
+    </div>
+
+    <div class="card-table">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Identité</th>
+                    <th>Classe</th>
+                    <th>Groupe Sanguin</th>
+                    <th>Contact Parent</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for eleve in eleves %}
+                <tr>
+                    <td>
+                        <div class="user-profile">
+                            <div class="avatar-sm">{{ eleve.nom[0] }}{{ eleve.prenom[0] }}</div>
+                            <div>
+                                <div class="full-name">{{ eleve.nom }} {{ eleve.prenom }}</div>
+                                <div class="birth-date">Né(e) le {{ eleve.date_naissance.strftime('%d/%m/%Y') }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="badge-tag">{{ eleve.classe }}</span></td>
+                    <td><span class="blood-type">{{ eleve.grp_sanguin }}</span></td>
+                    <td><i class="fas fa-phone"></i> {{ eleve.telephone_parent }}</td>
+                    <td class="text-right">
+                        <div class="action-group">
+                            <a href="{{ url_for('eleves.modifier_eleve', id=eleve.id_eleve) }}" class="action-link edit" title="Modifier"><i class="fas fa-pen"></i></a>
+                            <a href="{{ url_for('eleves.supprimer_eleve', id=eleve.id_eleve) }}" class="action-link delete" title="Supprimer" onclick="return confirm('Supprimer définitivement cet élève ?')"><i class="fas fa-trash-alt"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

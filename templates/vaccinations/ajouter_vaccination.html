@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <h2>💉 Enregistrer une Vaccination</h2>
+            <p>
+                Ajout d'une vaccination pour l'élève : 
+                <strong>{{ eleve.prenom }} {{ eleve.nom }} (Classe : {{ eleve.classe }})</strong>
+            </p>
+            <hr>
+            
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <fieldset class="border p-3">
+                    <legend class="w-auto px-2">Détails du Vaccin</legend>
+
+                    <div class="form-group">
+                        {{ form.nom_vaccin.label }}
+                        {{ form.nom_vaccin(class="form-control") }}
+                        {% for error in form.nom_vaccin.errors %}
+                            <span class="danger">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.date_vaccin.label }}
+                        {{ form.date_vaccin(class="form-control") }}
+                        {% for error in form.date_vaccin.errors %}
+                            <span class="danger">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form.rappel_necessaire.label }}
+                        {{ form.rappel_necessaire(class="form-control") }}
+                        {% for error in form.rappel_necessaire.errors %}
+                            <span class="danger">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                </fieldset>
+
+                {{ form.submit(class="btn btn-success mt-3") }}
+                <a href="{{ url_for('eleves.dossier_detail', id_eleve=eleve.id_eleve) }}" class="btn btn-secondary mt-3">Annuler</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

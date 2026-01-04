@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-action">
+    <div>
+        <h1>Journal Médical</h1>
+        <p class="text-muted">Historique des visites et diagnostics infirmiers.</p>
+    </div>
+    <a href="{{ url_for('consultations.ajouter_consultation') }}" class="nav-btn active-blue">
+        <span class="emoji">🩺</span> Nouvelle Consultation
+    </a>
+</div>
+
+<div class="card-table">
+    <table class="modern-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Élève</th>
+                <th>Motif</th>
+                <th>Diagnostic</th>
+                <th class="text-right">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in consultations %}
+            <tr>
+                <td class="text-muted">{{ c.date_consultation.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td><strong class="full-name">{{ c.eleve.nom }} {{ c.eleve.prenom }}</strong></td>
+                <td><span class="badge-tag">{{ c.motif }}</span></td>
+                <td>{{ c.diagnostic[:50] }}{% if c.diagnostic|length > 50 %}...{% endif %}</td>
+                <td class="text-right">
+                    <a href="#" class="action-link edit" title="Voir détails"><i class="fas fa-eye"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

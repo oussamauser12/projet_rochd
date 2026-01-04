@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2 class="fw-bold"><i class="fas fa-pills text-success"></i> {{ title }}</h2>
+                <hr>
+                
+                <div class="mb-3">
+                    <a href="{{ url_for('soins.afficher_prescription', id_prescription=prescription.id_prescription) }}" class="btn btn-link p-0 text-decoration-none">
+                        <i class="fas fa-arrow-left"></i> Retour à la Prescription de {{ eleve.prenom }} {{ eleve.nom }}
+                    </a>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <p class="alert alert-info py-2">
+                                    <i class="fas fa-info-circle"></i> Ajout d'un médicament à la prescription du 
+                                    <strong>{{ prescription.consultation.date_consultation.strftime('%d/%m/%Y') }}</strong>.
+                                </p>
+                                
+                                <form method="POST" action="{{ url_for('soins.ajouter_medicament', id_prescription=prescription.id_prescription) }}">
+                                    {{ form.hidden_tag() }}
+                                    
+                                    <div class="mb-3">
+                                        {{ wtf.form_field(form.medicament, class="form-control") }}
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            {{ wtf.form_field(form.dose, class="form-control", placeholder="Ex: 500mg") }}
+                                        </div>
+                                        <div class="col-6">
+                                            {{ wtf.form_field(form.frequence, class="form-control", placeholder="Ex: 2x/jour") }}
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        {{ wtf.form_field(form.duree, class="form-control", placeholder="Ex: 7 jours") }}
+                                    </div>
+
+                                    <div class="d-grid">
+                                        {{ wtf.form_field(form.submit, class="btn btn-success btn-lg") }}
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

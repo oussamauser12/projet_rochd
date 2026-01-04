@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-card-wrapper">
+    <div class="form-header">
+        <h2>Enregistrer un Vaccin</h2>
+        <p>Patient : {{ eleve.prenom }} {{ eleve.nom }} ({{ eleve.classe }})</p>
+    </div>
+
+    <form method="POST" class="modern-form">
+        <div class="form-grid">
+            <div class="input-group">
+                <label><i class="fas fa-syringe"></i> Type de Vaccin</label>
+                <select name="nom_vaccin" required>
+                    <option value="DTP">DTP (Diphtérie, Tétanos, Polio)</option>
+                    <option value="ROR">ROR (Rougeole, Oreillons, Rubéole)</option>
+                    <option value="Hépatite B">Hépatite B</option>
+                    <option value="Grippe">Grippe Saisonnière</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-barcode"></i> Numéro de Lot</label>
+                <input type="text" name="lot" placeholder="Ex: LOT-2024-ABX" required>
+            </div>
+
+            <div class="input-group full-width">
+                <label>Date d'administration</label>
+                <input type="date" name="date_admin" value="{{ today_date }}" required>
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <button type="submit" class="btn-submit btn-vaccin">Signer le carnet</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

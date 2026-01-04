@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dossier-grid">
+    <aside class="vitals-card">
+        <div class="avatar-large">{{ eleve.nom[0] }}{{ eleve.prenom[0] }}</div>
+        <h2>{{ eleve.prenom }} {{ eleve.nom }}</h2>
+        <span class="badge-tag">{{ eleve.classe }}</span>
+        
+        <div class="vitals-list">
+            <div class="vital-item">
+                <span class="label">Groupe Sanguin</span>
+                <span class="value blood">{{ eleve.grp_sanguin }}</span>
+            </div>
+            <div class="vital-item danger-zone">
+                <span class="label">Allergies</span>
+                <span class="value">{{ dossier.allergies if dossier.allergies else 'Aucune' }}</span>
+            </div>
+        </div>
+        <a href="{{ url_for('dossiers.modifier_dossier', id_eleve=eleve.id_eleve) }}" class="btn-outline">Modifier Dossier</a>
+    </aside>
+
+    <section class="history-card">
+        <h3>Historique des Consultations</h3>
+        <div class="timeline">
+            {% for c in consultations %}
+            <div class="timeline-item">
+                <div class="time">{{ c.date_consultation.strftime('%d %b %Y') }}</div>
+                <div class="content">
+                    <h4>{{ c.motif }}</h4>
+                    <p>{{ c.diagnostic }}</p>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-muted">Aucune consultation enregistrée.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

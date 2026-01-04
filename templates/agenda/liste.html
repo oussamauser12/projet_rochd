@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-action">
+    <div>
+        <h1>Planning Médical</h1>
+        <p class="text-muted">Prochains rendez-vous et suivis programmés.</p>
+    </div>
+    <a href="{{ url_for('agenda.planifier_rdv') }}" class="nav-btn active-blue">
+        <span class="emoji">📅</span> Nouveau RDV
+    </a>
+</div>
+
+<div class="agenda-grid">
+    {% for rdv in rendez_vous %}
+    <div class="rdv-card">
+        <div class="rdv-time">
+            <span class="hour">{{ rdv.date_rdv.strftime('%H:%M') }}</span>
+            <span class="day">{{ rdv.date_rdv.strftime('%d %b') }}</span>
+        </div>
+        <div class="rdv-info">
+            <h4>{{ rdv.eleve.prenom }} {{ rdv.eleve.nom }}</h4>
+            <p><i class="fas fa-tag"></i> {{ rdv.motif }}</p>
+            <span class="status-pill">{{ rdv.statut }}</span>
+        </div>
+        <div class="rdv-actions">
+            <a href="{{ url_for('consultations.ajouter_consultation', id_eleve=rdv.id_eleve) }}" class="btn-action-sm" title="Démarrer la consultation">
+                <i class="fas fa-stethoscope"></i>
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>Aucun rendez-vous prévu pour le moment.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

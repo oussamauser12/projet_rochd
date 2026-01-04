@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-card-wrapper">
+    <div class="form-header">
+        <a href="{{ url_for('consultations.liste_consultations') }}" class="back-link"><i class="fas fa-arrow-left"></i> Retour au journal</a>
+        <h2>Fiche de Consultation</h2>
+    </div>
+
+    <form method="POST" class="modern-form">
+        <div class="form-grid">
+            <div class="input-group full-width" style="grid-column: span 2;">
+                <label>Sélectionner l'Élève</label>
+                <select name="id_eleve" required class="select-search">
+                    <option value="">-- Rechercher un élève --</option>
+                    {% for e in eleves %}
+                    <option value="{{ e.id_eleve }}">{{ e.nom }} {{ e.prenom }} ({{ e.classe }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Motif de la visite</label>
+                <input type="text" name="motif" placeholder="Ex: Céphalées, Fièvre..." required>
+            </div>
+
+            <div class="input-group">
+                <label>Diagnostic rapide</label>
+                <input type="text" name="diagnostic" placeholder="Ex: Suspicion de grippe">
+            </div>
+
+            <div class="input-group full-width" style="grid-column: span 2;">
+                <label>Observations détaillées & Soins prodigués</label>
+                <textarea name="observations" rows="5" placeholder="Détaillez les symptômes et les médicaments administrés..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <button type="submit" class="btn-submit">Finaliser la consultation</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Style spécifique pour les zones de texte en mode sombre */
+    textarea {
+        width: 100%;
+        padding: 15px;
+        background: #1a2236;
+        border: 1px solid #3f4b5e;
+        border-radius: 10px;
+        color: white;
+        font-family: inherit;
+        resize: vertical;
+    }
+    textarea:focus {
+        border-color: #3b82f6;
+        outline: none;
+    }
+</style>
+{% endblock %}

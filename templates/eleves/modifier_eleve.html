@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h2 class="mb-0 h4"><i class="fas fa-user-edit me-2"></i>Modifier le Dossier : {{ eleve.nom }} {{ eleve.prenom }}</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('eleves.modifier_eleve', id_eleve=eleve.id_eleve) }}">
+                        {% if form and form.hidden_tag %}
+                            {{ form.hidden_tag() }}
+                        {% endif %}
+
+                        <fieldset class="mb-4">
+                            <legend class="fw-bold text-primary h5 border-bottom pb-2 mb-3">Informations Administratives</legend>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Nom :</label>
+                                    <input type="text" name="nom" class="form-control" value="{{ eleve.nom }}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Prénom :</label>
+                                    <input type="text" name="prenom" class="form-control" value="{{ eleve.prenom }}" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Classe :</label>
+                                    <input type="text" name="classe" class="form-control" value="{{ eleve.classe }}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Sexe :</label>
+                                    <select name="sexe" class="form-select">
+                                        <option value="M" {% if eleve.sexe == 'M' %}selected{% endif %}>Masculin</option>
+                                        <option value="F" {% if eleve.sexe == 'F' %}selected{% endif %}>Féminin</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Groupe Sanguin :</label>
+                                <input type="text" name="grp_sanguin" class="form-control" value="{{ eleve.grp_sanguin }}" placeholder="Ex: A+">
+                            </div>
+                        </fieldset>
+
+                        <div class="d-flex align-items-center pt-3 border-top">
+                            <button type="submit" class="btn btn-success px-4 me-3">
+                                <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                            </button>
+                            <a href="{{ url_for('eleves.liste_eleves') }}" class="btn btn-outline-secondary">
+                                Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

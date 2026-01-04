@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-card-wrapper">
+    <div class="form-header">
+        <a href="{{ url_for('eleves.liste_eleves') }}" class="back-link"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
+        <h2>{{ title }}</h2>
+    </div>
+
+    <form method="POST" class="modern-form">
+        <div class="form-grid">
+            <div class="input-group">
+                <label>Nom de famille</label>
+                <input type="text" name="nom" value="{{ eleve.nom if eleve else '' }}" placeholder="Ex: MARTIN" required>
+            </div>
+            <div class="input-group">
+                <label>Prénom</label>
+                <input type="text" name="prenom" value="{{ eleve.prenom if eleve else '' }}" placeholder="Ex: Jean" required>
+            </div>
+            <div class="input-group">
+                <label>Date de Naissance</label>
+                <input type="date" name="date_naissance" value="{{ eleve.date_naissance.strftime('%Y-%m-%d') if eleve else '' }}" required>
+            </div>
+            <div class="input-group">
+                <label>Classe actuelle</label>
+                <input type="text" name="classe" value="{{ eleve.classe if eleve else '' }}" placeholder="Ex: 3ème B">
+            </div>
+            <div class="input-group">
+                <label>Groupe Sanguin</label>
+                <select name="grp_sanguin">
+                    {% for grp in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+                    <option value="{{ grp }}" {% if eleve and eleve.grp_sanguin == grp %}selected{% endif %}>{{ grp }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Sexe</label>
+                <select name="sexe">
+                    <option value="M" {% if eleve and eleve.sexe == 'M' %}selected{% endif %}>Masculin</option>
+                    <option value="F" {% if eleve and eleve.sexe == 'F' %}selected{% endif %}>Féminin</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <button type="submit" class="btn-submit">Confirmer l'enregistrement</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
